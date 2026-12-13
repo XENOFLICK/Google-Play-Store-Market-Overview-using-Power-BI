@@ -1,80 +1,61 @@
-# Superstore Sales & Profit Analysis Dashboard
+# Google Play Store Market Analysis Dashboard
 
-An interactive Power BI dashboard designed to track revenue, profitability, shipping efficiency, and customer segment performance across the Superstore retail dataset.
+## Project Overview
+This interactive Microsoft Power BI dashboard provides a comprehensive market analysis of the Google Play Store ecosystem. Designed to uncover key trends in app distribution, user ratings, monetization strategies, and installation volume, the report enables stakeholders to make data-driven decisions regarding app development and market entry.
 
 ---
 
-## Project Overview
+## Key Performance Indicators (KPIs)
+* **Average App Rating:** `4.19`
+* **Average App Size:** `21.52 MB`
+* **Total Sum of Installs:** `168 Billion`
+* **Apps Over 1M Downloads:** `4K`
+* **Average Days Since Last Update:** `282.72 Days`
+* **Total Analyzed Apps:** `10.839K`
 
-The goal of this project is to transform raw retail transaction data into an actionable executive report. By analyzing sales trends, profit margins, and regional performance, this dashboard helps identify top-performing product categories and pinpoint areas where heavy discounting or high shipping costs erode profitability.
+---
+
+## Dashboard Visuals & Insights
+
+### 1. Interactive Slicers
+* **Filters:** Users can dynamically slice the entire report by **Category**, **Type** (Free vs. Paid), and **Content Rating**.
+
+### 2. Sum of Installs by Category (Column Chart)
+* **Insight:** **Game** and **Communication** categories dominate overall download volume, far outpacing other categories such as Productivity, Social, and Tools.
+
+### 3. Count of App by Type (Donut Chart)
+* **Insight:** The marketplace is heavily skewed toward the freemium/ad-supported model, with **92.62% (`10.04K`)** of apps being **Free** and only **7.38% (`0.8K`)** being **Paid**.
+
+### 4. Average App Rating and Sum of Installs by Category (Scatter Plot)
+* **Insight:** High installation numbers are concentrated within categories maintaining an average rating between **4.1 and 4.4**, highlighting the strong correlation between app quality and user adoption.
+
+### 5. Count of App by Month (Line Chart)
+* **Insight:** App updates and releases experience a massive seasonal spike in **July and August**, indicating peak developer activity during mid-year.
+
+### 6. Count of App by Content Rating (Column Chart)
+* **Insight:** The vast majority of apps target the **Everyone** demographic, followed distantly by **Teen**, **Mature 17+**, and **Everyone 10+**.
+
+---
+
+## Dataset & Data Modeling
+The report utilizes two primary tables imported into Power BI:
+* **`googleplaystore`**: Contains core app metadata including Category, Rating, Reviews, Size, Installs, Type, Price, Content Rating, Genres, Last Updated date, and Android Version.
+* **`googleplaystore_user_reviews`**: Contains user sentiment metrics (`Sentiment`, `Sentiment_Polarity`, `Sentiment_Subjectivity`, and `Translated_Review`).
+
+### Data Cleaning & Feature Engineering (Power Query & DAX)
+* Removed duplicate app entries and handled missing/corrupted values (`NaN`).
+* Standardized `Size` into numerical megabytes (`Size_Main`) and stripped symbols (`+`, `,`) from `Installs` to enable accurate aggregations.
+* Created custom DAX measures and calculated columns, including `Apps_Over_1M`, `Days_Since_Last_Update`, `Average App Rating`, and `Price Tier`.
 
 ---
 
 ## Tools & Technologies
-
-* **Microsoft Power BI Desktop:** Used for data modeling, DAX calculations, and interactive report design.
-* **Power Query (M):** Used for data extraction, cleaning, formatting, and schema standardization.
-* **Dataset:** Sample Superstore Retail Dataset (Orders, Returns, and Regional Managers).
-
----
-
-## Data Preparation & Modeling
-
-### 1. Data Cleaning (Power Query)
-* Handled missing values, removed duplicate transaction records, and standardized data types (Currency, Dates, Geographic fields).
-* Trimmed whitespace and corrected text casing across `Category`, `Sub-Category`, and `Segment` columns.
-* Created calculated columns for **Shipping Delay** (`Ship Date - Order Date`) and **Profit Margin**.
-
-### 2. Data Modeling
-* Structured the dataset using a **Star Schema** to optimize query performance:
-  * **Fact Table:** `Orders` (Sales, Profit, Quantity, Discount).
-  * **Dimension Tables:** `Calendar` (Date Table), `Customers`, `Products`, and `Locations`.
-* Established one-to-many (`1:*`) active relationships between dimension keys and the `Orders` fact table.
-
-### 3. Key DAX Measures
-```dax
-Total Sales = SUM(Orders[Sales])
-
-Total Profit = SUM(Orders[Profit])
-
-Total Orders = DISTINCTCOUNT(Orders[Order ID])
-
-Profit Margin % = DIVIDE([Total Profit], [Total Sales], 0)
-```
-
----
-
-## Dashboard Visuals & Structure
-
-The report consists of **15 interactive visual elements** organized on a single executive view:
-* **KPI Cards:** Highlighting Total Sales, Total Profit, Profit Margin %, and Total Orders.
-* **Sales & Profit Trend (Line/Area Chart):** Tracks monthly and yearly revenue growth alongside profit fluctuations.
-* **Regional Performance (Map / Filled Map):** Visualizes sales and profitability across states and regions.
-* **Category & Sub-Category Breakdown (Bar Charts):** Compares revenue vs. profit across Technology, Furniture, and Office Supplies.
-* **Customer Segment & Ship Mode Analysis (Donut / Stacked Charts):** Breaks down order volume by Consumer, Corporate, and Home Office segments.
-* **Interactive Slicers:** Allows dynamic filtering by **Year**, **Region**, **Category**, and **Segment**.
-
----
-
-## Key Insights
-
-* **Top Revenue Drivers:** `[e.g., Technology generated the highest overall sales, led by Phones and Chairs.]`
-* **Profitability Leaks:** `[e.g., The Tables sub-category showed high sales volume but negative overall profit due to aggressive discounting.]`
-* **Regional Trends:** `[e.g., The West region outperformed all other regions in both total revenue and net profit margin.]`
-* **Seasonality:** `[e.g., Sales consistently peaked in Q4 (November–December) across all product categories.]`
-
----
-
-## Recommendations
-
-1. **Optimize Discounting Strategy:** Cap maximum discounts on low-margin sub-categories like Furniture and Tables to prevent negative profit margins.
-2. **Focus Marketing on High-Margin Products:** Reallocate promotional budget toward top-performing Technology sub-categories (Copiers, Accessories).
-3. **Review Shipping Costs:** Audit standard vs. same-day shipping expenses in underperforming regions to improve net margins.
+* **Microsoft Power BI Desktop:** Data modeling, DAX calculations, and interactive report design.
+* **Power Query:** ETL (Extract, Transform, Load) and data cleaning.
 
 ---
 
 ## How to Use
-
-1. Download the `.pbix` file from this repository.
-2. Open the file using **Microsoft Power BI Desktop**.
-3. Use the top slicers to filter the report by date, region, or product category.
+1. Clone or download this repository.
+2. Open the `.pbix` file in **Microsoft Power BI Desktop**.
+3. Use the dropdown slicers on the top left (**Category**, **Type**, **Content Rating**) to filter the metrics across all visuals.
