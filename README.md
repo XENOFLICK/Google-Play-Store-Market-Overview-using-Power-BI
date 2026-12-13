@@ -18,7 +18,7 @@ The goal of this project is to transform raw retail transaction data into an act
 
 ---
 
-## ⚙️ Data Preparation & Modeling
+## Data Preparation & Modeling
 
 ### 1. Data Cleaning (Power Query)
 * Handled missing values, removed duplicate transaction records, and standardized data types (Currency, Dates, Geographic fields).
